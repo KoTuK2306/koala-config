@@ -29,5 +29,5 @@
 - RULE-SET,torrent-clients,DIRECT
 - RULE-SET,games,Игры
 - RULE-SET,ru-apps,DIRECT
-- RULE-SET,direct-ips,DIRECT,no-resolve
+- RULE-SET,direct-ips,DIRECT
 - MATCH,PROXY

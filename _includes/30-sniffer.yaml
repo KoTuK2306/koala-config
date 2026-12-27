@@ -2,7 +2,7 @@
 # Должен быть верхнеуровневым ключом, не внутри dns!
 sniffer:
   enable: true
-  override-destination: true
+  override-destination: false
   parse-pure-ip: true
   sniff:
     HTTP:
