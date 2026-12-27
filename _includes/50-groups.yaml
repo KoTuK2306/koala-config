@@ -1,7 +1,7 @@
 # ==================== ПРОКСИ-ГРУППЫ ====================
 # Первый элемент в proxies = выбор по умолчанию (пока человек сам не переключит).
-# Узлы из личных файлов попадают в группы через use: [my-nodes],
-# поэтому переименование прокси в личном файле группы не ломает.
+# include-all-proxies: true подхватывает узлы, которые человек вписал
+# в свой профиль в Koala — поэтому имя узла может быть любым.
 proxy-groups:
   - name: "⛔️ Блок"
     type: select
@@ -21,16 +21,14 @@ proxy-groups:
     url: "https://www.gstatic.com/generate_204"
     interval: 300
     hidden: true
-    use:
-      - my-nodes
+    include-all-proxies: true
 
   - name: "PROXY"
     type: select
     hidden: true
     proxies:
       - "⚡️ Авто"
-    use:
-      - my-nodes
+    include-all-proxies: true
 
   - name: "Kimi"
     type: select
@@ -39,24 +37,21 @@ proxy-groups:
       - "Без VPN"
       - "⚡️ Авто"
       - "🌍 VPN"
-    use:
-      - my-nodes
+    include-all-proxies: true
 
   - name: "🌍 VPN"
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hijacking.png"
     type: select
     proxies:
       - "⚡️ Авто"
-    use:
-      - my-nodes
+    include-all-proxies: true
 
   - name: "Discord.exe"
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png"
     type: select
     proxies:
       - "🌍 VPN"
-    use:
-      - my-nodes
+    include-all-proxies: true
 
   - name: "Игры"
     icon: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Video%20game/Color/video_game_color.svg"
@@ -64,8 +59,7 @@ proxy-groups:
     proxies:
       - "Без VPN"
       - "🌍 VPN"
-    use:
-      - my-nodes
+    include-all-proxies: true
 
   - name: "Minecraft"
     icon: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/minecraft.svg"
@@ -73,16 +67,14 @@ proxy-groups:
     proxies:
       - "Без VPN"
       - "🌍 VPN"
-    use:
-      - my-nodes
+    include-all-proxies: true
 
   - name: "VSCode"
     type: select
     icon: "https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/vscode/official-icon.svg"
     proxies:
       - "Без VPN"
-    use:
-      - my-nodes
+    include-all-proxies: true
 
   - name: "REPO"
     icon: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/repo.webp"
@@ -90,5 +82,4 @@ proxy-groups:
     proxies:
       - "Без VPN"
       - "⚡️ Авто"
-    use:
-      - my-nodes
+    include-all-proxies: true
