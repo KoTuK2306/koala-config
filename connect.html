@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#080F16" />
+    <title>Подключение — Koala</title>
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/coolcoala/koala-clash/main/build/icon.png" />
+    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/coolcoala/koala-clash/main/build/icon.png" />
+    <style>
+      :root {
+        --radius: 0.625rem;
+        --background: oklch(0.145 0 0);
+        --foreground: oklch(0.985 0 0);
+        --card: oklch(0.419 0.0614 255.88);
+        --card-foreground: oklch(0.985 0 0);
+        --popover: oklch(0.205 0 0);
+        --primary: oklch(0.922 0 0);
+        --primary-foreground: oklch(0.205 0 0);
+        --muted: oklch(0.269 0 0);
+        --muted-foreground: oklch(0.82 0.015 255);
+        --accent: oklch(0.4289 0.0562 254.61);
+        --accent-foreground: oklch(0.985 0 0);
+        --stroke: oklch(0.4903 0.0593 255.8);
+        --destructive: oklch(0.8 0.115 21);
+        --success: oklch(0.8 0.17 152);
+        --warning: oklch(0.82 0.15 78);
+        --border: oklch(1 0 0 / 10%);
+        --input: oklch(1 0 0 / 15%);
+        --ring: oklch(0.556 0 0);
+        --switch-on: oklch(0.62 0.1 260);
+      }
+
+      * {
+        box-sizing: border-box;
+        outline: none;
+        user-select: none;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+      body {
+        background-color: #080f16;
+        background-image: url("https://raw.githubusercontent.com/coolcoala/koala-clash/main/src/renderer/src/assets/map-dark-soft.webp");
+        background-position: center;
+        background-size: cover;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        color: var(--foreground);
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        padding: 32px 16px 48px;
+      }
+
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      /* Карточки как в Koala: bg-card/50 + backdrop-blur-xl + border-stroke + rounded-xl */
+      .glass {
+        background: color-mix(in srgb, var(--card) 50%, transparent);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid var(--stroke);
+        border-radius: calc(var(--radius) + 4px);
+        box-shadow:
+          0 1px 2px rgb(0 0 0 / 18%),
+          inset 0 1px 0 rgb(255 255 255 / 6%);
+        padding: 24px;
+        color: var(--card-foreground);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius);
+        flex-shrink: 0;
+      }
+      .brand h1 {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+      }
+      .brand p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--muted-foreground);
+      }
+      #clientSteps {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .step-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .step-num {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: color-mix(in srgb, var(--accent) 75%, transparent);
+        color: var(--accent-foreground);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .step-head h2 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      p {
+        margin: 8px 0;
+        color: var(--muted-foreground);
+        font-size: 14px;
+      }
+      p.lead {
+        color: var(--card-foreground);
+        margin-top: 10px;
+      }
+      .hint {
+        font-size: 13px;
+        color: var(--muted-foreground);
+      }
+      .select-text,
+      .select-text * {
+        user-select: text;
+      }
+
+      /* Кнопки как button.tsx в Koala */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 16px;
+        margin-top: 14px;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: inherit;
+        line-height: 1;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background-color 0.15s ease,
+          border-color 0.15s ease,
+          opacity 0.15s ease;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-foreground);
+        width: 100%;
+      }
+      .btn-primary:hover {
+        background: color-mix(in srgb, var(--primary) 90%, transparent);
+      }
+      .btn-outline {
+        border-color: var(--stroke);
+        background: color-mix(in srgb, var(--card) 50%, transparent);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        color: var(--foreground);
+      }
+      .btn-outline:hover {
+        background: color-mix(in srgb, var(--accent) 50%, transparent);
+      }
+      .btn-done {
+        background: color-mix(in srgb, var(--success) 22%, transparent);
+        color: var(--success);
+        border-color: color-mix(in srgb, var(--success) 45%, transparent);
+      }
+      .btn-done:hover {
+        background: color-mix(in srgb, var(--success) 30%, transparent);
+      }
+
+      .icon {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+        flex-shrink: 0;
+        pointer-events: none;
+      }
+
+      /* Инпуты как input.tsx в Koala */
+      label {
+        display: block;
+        margin-top: 14px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted-foreground);
+      }
+      input[type="text"] {
+        width: 100%;
+        height: 40px;
+        margin-top: 6px;
+        padding: 0 12px;
+        border-radius: calc(var(--radius) + 4px);
+        border: 1px solid var(--stroke);
+        background: color-mix(in srgb, var(--card) 50%, transparent);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        color: var(--foreground);
+        font-size: 14px;
+        font-family: inherit;
+        transition:
+          box-shadow 0.15s ease,
+          border-color 0.15s ease;
+      }
+      input[type="text"]::placeholder {
+        color: var(--muted-foreground);
+        opacity: 0.75;
+      }
+      input[type="text"]:focus {
+        box-shadow: 0 0 0 2px var(--ring);
+        border-color: var(--ring);
+      }
+      input[type="text"].invalid {
+        border-color: var(--destructive);
+      }
+      input[type="text"].invalid:focus {
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--destructive) 40%, transparent);
+      }
+
+      .field-error {
+        color: var(--destructive);
+        font-size: 12.5px;
+        margin-top: 6px;
+        display: none;
+      }
+      .field-error.show {
+        display: block;
+      }
+
+      pre {
+        margin: 14px 0 0;
+        padding: 14px 16px;
+        background: rgb(8 15 22 / 72%);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: var(--foreground);
+        overflow-x: auto;
+        white-space: pre;
+      }
+      code.inline {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 12.5px;
+        background: rgb(8 15 22 / 65%);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 2px 6px;
+        color: var(--foreground);
+      }
+      .status {
+        font-size: 13px;
+        margin-top: 10px;
+        color: var(--muted-foreground);
+        min-height: 20px;
+      }
+      .status.ok {
+        color: var(--success);
+      }
+      .status.err {
+        color: var(--destructive);
+      }
+
+      ol.steps {
+        margin: 12px 0 0;
+        padding-left: 20px;
+        color: var(--foreground);
+        font-size: 14px;
+      }
+      ol.steps li {
+        margin: 8px 0;
+      }
+      ol.steps li::marker {
+        color: var(--muted-foreground);
+      }
+      hr.sep {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 18px 0;
+      }
+      .badge-name {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--card) 70%, transparent);
+        border: 1px solid var(--border);
+        color: var(--foreground);
+        font-weight: 500;
+      }
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: var(--muted-foreground);
+        padding: 4px 0 8px;
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #c0c1c550;
+        border-radius: 5px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #c0c1c58f;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= КЛИЕНТСКИЙ ЭКРАН (ссылка с параметрами) ================= -->
+    <div id="clientView" class="wrap" style="display: none">
+      <div class="glass brand">
+        <img src="https://raw.githubusercontent.com/coolcoala/koala-clash/main/build/icon.png" alt="Koala" />
+        <div>
+          <h1>Настройка Koala Clash</h1>
+          <p>Твой персональный доступ уже подставлен — вводить пароли вручную не нужно.</p>
+        </div>
+      </div>
+
+      <div id="incompleteWarn" class="glass" style="display: none">
+        <div class="step-head">
+          <span class="icon" data-icon="info"></span>
+          <h2>Ссылка неполная</h2>
+        </div>
+        <p>В ссылке не хватает части параметров. Напиши автору и попроси прислать свежую ссылку целиком.</p>
+      </div>
+
+      <div id="clientSteps">
+        <div class="glass">
+          <p style="margin: 0 0 10px">
+            Ещё не установлен Koala Clash или стоит старая версия? Нужна актуальная версия — она сохраняет твой ключ при обновлениях.
+          </p>
+          <a class="btn btn-outline" href="https://github.com/coolcoala/koala-clash/releases" target="_blank" rel="noopener noreferrer">
+            <span data-icon="open"></span>Скачать Koala Clash (GitHub)
+          </a>
+        </div>
+
+        <div class="glass">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <h2>Добавь профиль в Koala</h2>
+          </div>
+          <p class="lead">Название твоего профиля: <span id="profileNameBadge" class="badge-name select-text"></span></p>
+          <a id="openKoalaBtn" class="btn btn-primary" href=""> <span data-icon="link"></span>Добавить профиль в Koala </a>
+          <p class="hint">Откроется Koala и попросит подтвердить добавление — подтверди. Если браузер спросит разрешение на открытие приложения — разреши.</p>
+          <p class="hint select-text">
+            Если кнопка не сработала — добавь профиль в Koala вручную по адресу:<br /><code class="inline select-text" id="subUrlText"></code>
+          </p>
+        </div>
+
+        <div class="glass">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <h2>Скопируй свой ключ подключения</h2>
+          </div>
+          <button id="copyBlockBtn" class="btn btn-primary" type="button"><span data-icon="copy"></span>Скопировать мой блок подключения</button>
+          <pre id="yamlPreview" class="select-text"></pre>
+          <div id="copyStatus" class="status"></div>
+        </div>
+
+        <div class="glass">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h2>Вставь ключ в профиль</h2>
+          </div>
+          <ol class="steps">
+            <li>В Koala на карточке профиля открой меню (или кликни правой кнопкой) и выбери <b>«Изменить файл»</b>.</li>
+            <li>Найди в тексте строку <code class="inline select-text">proxies: []</code> и выдели её мышью целиком.</li>
+            <li>Нажми <b>Ctrl+V</b> — скопированный блок встанет на её место. Нажми <b>«Сохранить»</b>.</li>
+            <li>Проверь карточку профиля: должна появиться надпись <b>«Изменён вручную: правки сохраняются при обновлении подписки»</b>.</li>
+          </ol>
+          <p class="hint" style="margin-top: 10px">Не нажимай «Сбросить правки» в редакторе — эта кнопка удаляет твой ключ из профиля.</p>
+        </div>
+
+        <div class="glass">
+          <div class="step-head">
+            <span class="step-num">4</span>
+            <h2>Включи автообновление подписки</h2>
+          </div>
+          <p class="lead">Делается один раз — дальше настройки обновляются сами, а твой ключ сохраняется.</p>
+          <ol class="steps">
+            <li>В Koala открой меню карточки профиля и выбери <b>«Настройки профиля»</b>.</li>
+            <li>Найди поле интервала обновления (по умолчанию там <b>«Вручную»</b>) и выбери <b>«Каждые 30 минут»</b> или <b>«Каждый час»</b>.</li>
+            <li>Сохрани настройки. Теперь можно включать VPN на главном экране Koala.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= АДМИНСКИЙ ЭКРАН (страница без параметров) ================= -->
+    <div id="adminView" class="wrap" style="display: none">
+      <div class="glass brand">
+        <img src="https://raw.githubusercontent.com/coolcoala/koala-clash/main/build/icon.png" alt="Koala" />
+        <div>
+          <h1>Koala — генератор ссылок</h1>
+          <p>Внутренняя страница владельца. Пользователям отправляй только готовую ссылку, которую создаст эта форма.</p>
+        </div>
+      </div>
+
+      <div class="glass">
+        <div class="step-head"><h2>Параметры пользователя</h2></div>
+        <label for="inLogin">Логин (для имени профиля и авторизации)</label>
+        <input id="inLogin" type="text" autocomplete="off" spellcheck="false" placeholder="например ivan" />
+        <div class="field-error" id="errLogin">Введите логин — из него формируется название профиля (логин-koala).</div>
+
+        <label for="inPass">Пароль пользователя (Hysteria2)</label>
+        <input id="inPass" type="text" autocomplete="off" spellcheck="false" placeholder="пароль авторизации" />
+        <div class="field-error" id="errPass">Введите пароль пользователя.</div>
+
+        <label for="inObfs">Пароль обфускации (obfs-password)</label>
+        <input id="inObfs" type="text" autocomplete="off" spellcheck="false" placeholder="пароль salamander" />
+        <div class="field-error" id="errObfs">Введите пароль обфускации.</div>
+
+        <button id="genBtn" class="btn btn-primary" type="button"><span data-icon="link"></span>Создать ссылку для человека</button>
+      </div>
+
+      <div id="genResult" class="glass" style="display: none">
+        <div class="step-head">
+          <span data-icon="check"></span>
+          <h2>Ссылка готова</h2>
+        </div>
+        <p class="hint">Название профиля у человека в Koala будет: <b id="genProfileName"></b></p>
+        <label for="outUrl" style="margin-top: 8px">Отправь эту ссылку одному человеку лично</label>
+        <input id="outUrl" class="select-text" type="text" readonly onclick="this.select()" />
+        <button id="copyLinkBtn" class="btn btn-primary" type="button"><span data-icon="copy"></span>Скопировать ссылку</button>
+        <div id="linkCopyStatus" class="status"></div>
+      </div>
+
+      <div class="glass">
+        <div class="step-head">
+          <span data-icon="shield"></span>
+          <h2>Заметка о безопасности</h2>
+        </div>
+        <p class="hint">
+          Логин, пароль и obfs-пароль записываются после знака <b>#</b> — браузер не отправляет эту часть на сервер GitHub. Но сама ссылка содержит полный ключ
+          доступа: пересылай её только нужному человеку. Лучше всего человеку открыть её в приватном окне браузера.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">Koala Clash · конфигурация и маршрутизация</div>
+
+    <script>
+      // ===== ОБЩИЕ НАСТРОЙКИ СЕРВЕРА (одинаковые для всех пользователей) =====
+      var SUB_URL = "https://kotuk2306.github.io/koala-config/config.yaml";
+      var PROXY_NAME = "🇵🇱 Hysteria2";
+      var SERVER = "144.31.101.85";
+      var PORT = 1935;
+      var SNI = "www.bing.com";
+      var OBFS_TYPE = "salamander";
+      var NAME_SUFFIX = "-koala";
+      // =======================================================================
+
+      var SVG_PATHS = {
+        link: "M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z",
+        copy: "M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z",
+        check: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z",
+        open: "M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z",
+        info: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z",
+        shield: "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z",
+      };
+
+      function svgIcon(name) {
+        return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + SVG_PATHS[name] + '"></path></svg>';
+      }
+
+      function fillIcons() {
+        var nodes = document.querySelectorAll("[data-icon]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-icon");
+          if (SVG_PATHS[key]) nodes[i].innerHTML = svgIcon(key);
+        }
+      }
+
+      function buildYamlBlock(login, pass, obfs) {
+        var pwd = login ? login + ":" + pass : pass;
+        return [
+          "proxies:",
+          "  - name: " + JSON.stringify(PROXY_NAME),
+          "    type: hysteria2",
+          "    server: " + JSON.stringify(SERVER),
+          "    port: " + PORT,
+          "    password: " + JSON.stringify(pwd),
+          "    sni: " + JSON.stringify(SNI),
+          "    skip-cert-verify: true",
+          "    obfs: " + JSON.stringify(OBFS_TYPE),
+          "    obfs-password: " + JSON.stringify(obfs),
+        ].join("\n");
+      }
+
+      function copyText(text) {
+        return new Promise(function (resolve, reject) {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(resolve, function () {
+              fallbackCopy(text) ? resolve() : reject();
+            });
+          } else {
+            fallbackCopy(text) ? resolve() : reject();
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.className = "select-text";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      (function init() {
+        var cleanUrl = location.origin + location.pathname;
+        var params = new URLSearchParams(location.hash.replace(/^#/, ""));
+        var hasParams = location.hash.length > 1;
+
+        if (hasParams) {
+          // Клиентский режим: генератор полностью удаляется из DOM страницы
+          var adminEl = document.getElementById("adminView");
+          if (adminEl) adminEl.remove();
+
+          var clientEl = document.getElementById("clientView");
+          clientEl.style.display = "";
+          fillIcons();
+
+          var login = (params.get("u") || "").trim();
+          var pass = params.get("p") || "";
+          var obfs = params.get("o") || "";
+
+          document.getElementById("subUrlText").textContent = SUB_URL;
+
+          if (!login || !pass) {
+            document.getElementById("incompleteWarn").style.display = "";
+            document.getElementById("clientSteps").style.display = "none";
+            return;
+          }
+
+          var profileName = login + NAME_SUFFIX;
+          var block = buildYamlBlock(login, pass, obfs);
+
+          document.getElementById("profileNameBadge").textContent = profileName;
+          document.getElementById("yamlPreview").textContent = block;
+
+          var deepLink = "koala-clash://install-config?url=" + encodeURIComponent(SUB_URL) + "&name=" + encodeURIComponent(profileName);
+          document.getElementById("openKoalaBtn").setAttribute("href", deepLink);
+
+          var copyBtn = document.getElementById("copyBlockBtn");
+          copyBtn.addEventListener("click", function () {
+            copyText(block).then(
+              function () {
+                copyBtn.className = "btn btn-done";
+                copyBtn.innerHTML = svgIcon("check") + "<span>Скопировано</span>";
+                var st = document.getElementById("copyStatus");
+                st.className = "status ok";
+                st.textContent = "Ключ скопирован в буфер обмена. Переходи к Шагу 3 ниже.";
+              },
+              function () {
+                var st = document.getElementById("copyStatus");
+                st.className = "status err";
+                st.textContent = "Браузер запретил автокопирование. Выдели блок ниже мышью и нажми Ctrl+C.";
+              },
+            );
+          });
+        } else {
+          // Админский режим: клиентский блок полностью удаляется из DOM страницы
+          var clientEl = document.getElementById("clientView");
+          if (clientEl) clientEl.remove();
+
+          var adminEl = document.getElementById("adminView");
+          adminEl.style.display = "";
+          fillIcons();
+
+          var fields = [
+            { input: "inLogin", err: "errLogin" },
+            { input: "inPass", err: "errPass" },
+            { input: "inObfs", err: "errObfs" },
+          ];
+
+          fields.forEach(function (f) {
+            document.getElementById(f.input).addEventListener("input", function () {
+              this.classList.remove("invalid");
+              document.getElementById(f.err).classList.remove("show");
+            });
+          });
+
+          document.getElementById("genBtn").addEventListener("click", function () {
+            var valid = true;
+            fields.forEach(function (f) {
+              var val = document.getElementById(f.input).value;
+              var checkVal = f.input === "inLogin" ? val.trim() : val;
+              if (!checkVal) {
+                document.getElementById(f.input).classList.add("invalid");
+                document.getElementById(f.err).classList.add("show");
+                valid = false;
+              }
+            });
+            if (!valid) return;
+
+            var l = document.getElementById("inLogin").value.trim();
+            var p = document.getElementById("inPass").value;
+            var o = document.getElementById("inObfs").value;
+
+            var hash = "#u=" + encodeURIComponent(l) + "&p=" + encodeURIComponent(p) + "&o=" + encodeURIComponent(o);
+            document.getElementById("outUrl").value = cleanUrl + hash;
+            document.getElementById("genProfileName").textContent = l + NAME_SUFFIX;
+            document.getElementById("genResult").style.display = "";
+            document.getElementById("linkCopyStatus").textContent = "";
+          });
+
+          document.getElementById("copyLinkBtn").addEventListener("click", function () {
+            var btn = this;
+            var url = document.getElementById("outUrl").value;
+            copyText(url).then(
+              function () {
+                btn.className = "btn btn-done";
+                btn.innerHTML = svgIcon("check") + "<span>Ссылка скопирована</span>";
+                var st = document.getElementById("linkCopyStatus");
+                st.className = "status ok";
+                st.textContent = "Отправь эту ссылку только тому человеку, чьи данные ты ввёл.";
+              },
+              function () {
+                var st = document.getElementById("linkCopyStatus");
+                st.className = "status err";
+                st.textContent = "Автокопирование недоступно. Скопируй ссылку из поля выше (кликни по ней и нажми Ctrl+C).";
+              },
+            );
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
