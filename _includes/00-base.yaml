@@ -1,0 +1,13 @@
+# ==================== ОСНОВНЫЕ НАСТРОЙКИ ====================
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+
+profile:
+  store-selected: true
+  store-fake-ip: true

@@ -1,0 +1,210 @@
+# ==================== ВНЕШНИЕ СПИСКИ (RULE-PROVIDERS) ====================
+# Справочник внешних списков roscomvpn. Используется в rules/ и fake-ip-filter.
+rule-providers:
+  private-domains:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/private.mrs"
+    path: ./ruleset/private.mrs
+    interval: 2592000
+
+  category-ru:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ru.mrs"
+    path: ./ruleset/category-ru.mrs
+    interval: 86400
+
+  whitelist:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/whitelist.mrs"
+    path: ./ruleset/whitelist.mrs
+    interval: 86400
+
+  microsoft:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/microsoft.mrs"
+    path: ./ruleset/microsoft.mrs
+    interval: 86400
+
+  apple:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/apple.mrs"
+    path: ./ruleset/apple.mrs
+    interval: 86400
+
+  google-play:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/google-play.mrs"
+    path: ./ruleset/google-play.mrs
+    interval: 86400
+
+  epicgames:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/epicgames.mrs"
+    path: ./ruleset/epicgames.mrs
+    interval: 86400
+
+  origin:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/origin.mrs"
+    path: ./ruleset/origin.mrs
+    interval: 86400
+
+  riot:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/riot.mrs"
+    path: ./ruleset/riot.mrs
+    interval: 86400
+
+  escapefromtarkov:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/escapefromtarkov.mrs"
+    path: ./ruleset/escapefromtarkov.mrs
+    interval: 86400
+
+  steam:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/steam.mrs"
+    path: ./ruleset/steam.mrs
+    interval: 86400
+
+  twitch:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch.mrs"
+    path: ./ruleset/twitch.mrs
+    interval: 86400
+
+  pinterest:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/pinterest.mrs"
+    path: ./ruleset/pinterest.mrs
+    interval: 86400
+
+  faceit:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/faceit.mrs"
+    path: ./ruleset/faceit.mrs
+    interval: 86400
+
+  games:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/roscomvpn/custom-category/release/mihomo/games.yaml"
+    path: ./ruleset/games.yaml
+    interval: 86400
+
+  ru-apps:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/roscomvpn/custom-category/release/mihomo/ru-apps.yaml"
+    path: ./ruleset/ru-apps.yaml
+    interval: 86400
+
+  private-ips:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/private.mrs"
+    path: ./ruleset/private-ips.mrs
+    interval: 2592000
+
+  direct-ips:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geoip/release/mihomo/direct.mrs"
+    path: ./ruleset/direct-ips.mrs
+    interval: 86400
+
+  github:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/github.mrs"
+    path: ./ruleset/github.mrs
+    interval: 86400
+
+  twitch-ads:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/twitch-ads.mrs"
+    path: ./ruleset/twitch-ads.mrs
+    interval: 86400
+
+  youtube:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/youtube.mrs"
+    path: ./ruleset/youtube.mrs
+    interval: 86400
+
+  telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/telegram.mrs"
+    path: ./ruleset/telegram.mrs
+    interval: 86400
+
+  win-spy:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/win-spy.mrs"
+    path: ./ruleset/win-spy.mrs
+    interval: 86400
+
+  torrent-domains:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/torrent.mrs"
+    path: ./ruleset/torrent-domains.mrs
+    interval: 86400
+
+  category-ads:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://cdn.jsdelivr.net/gh/hydraponique/roscomvpn-geosite/release/mihomo/category-ads.mrs"
+    path: ./ruleset/category-ads.mrs
+    interval: 86400
+
+  torrent-clients:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/legiz-ru/mihomo-rule-sets/main/other/torrent-clients.yaml"
+    path: ./ruleset/torrent-clients.yaml
+    interval: 86400

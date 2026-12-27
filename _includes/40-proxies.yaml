@@ -1,0 +1,13 @@
+# ==================== ЛИЧНЫЕ ПРОКСИ ПОЛЬЗОВАТЕЛЯ ====================
+# Топ-уровневые прокси пустые: все узлы подхватываются из локального
+# файла C:\koala\proxies.yaml на компьютере каждого человека.
+proxies: []
+
+proxy-providers:
+  my-nodes:
+    type: file
+    path: "C:/koala/proxies.yaml"
+    health-check:
+      enable: true
+      url: "https://www.gstatic.com/generate_204"
+      interval: 300

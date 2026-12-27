@@ -1,0 +1,13 @@
+# Шаблон личного файла пользователя.
+# Замени password на "логин:пароль" этого человека (с сохранением кавычек).
+# При необходимости проверь server, port и obfs-password сервера.
+proxies:
+  - name: "🇵🇱 Hysteria2"
+    type: hysteria2
+    server: 144.31.101.85
+    port: 1935
+    password: "login:password"
+    sni: www.bing.com
+    skip-cert-verify: true
+    obfs: salamander
+    obfs-password: "obs-password"

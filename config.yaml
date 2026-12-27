@@ -1,0 +1,35 @@
+---
+layout: null
+permalink: /config.yaml
+---
+# ==========================================================
+# АВТОСБОРКА KOALA (MIHOMO) — НЕ РЕДАКТИРУЙ ЭТОТ ФАЙЛ НАПРЯМУЮ
+# Части лежат в папке _includes/ и склеиваются автоматически.
+# Ссылка для Koala: https://<ник>.github.io/<репо>/config.yaml
+# ==========================================================
+
+{% include 00-base.yaml %}
+
+{% include 10-tun.yaml %}
+
+{% include 20-dns.yaml %}
+
+{% include 30-sniffer.yaml %}
+
+{% include 40-proxies.yaml %}
+
+{% include 50-groups.yaml %}
+
+{% include 60-rule-providers.yaml %}
+
+# ==================== ПРАВИЛА (порядок склейки = порядок строк ниже) ====================
+rules:
+{% include rules/10-personal.yaml %}
+
+{% include rules/20-apps.yaml %}
+
+{% include rules/30-vscode.yaml %}
+
+{% include rules/40-games.yaml %}
+
+{% include rules/50-rulesets.yaml %}

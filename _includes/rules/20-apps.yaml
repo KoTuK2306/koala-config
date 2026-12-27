@@ -1,0 +1,20 @@
+# --- REPO (группа REPO; по умолчанию Без VPN) ---
+- PROCESS-NAME,REPO.exe,REPO
+- DOMAIN-SUFFIX,photonengine.com,REPO
+- DOMAIN-SUFFIX,exitgames.com,REPO
+
+# --- Discord (группа Discord.exe; по умолчанию 🌍 VPN) ---
+- PROCESS-NAME,Discord.exe,Discord.exe
+
+# --- Spotify ---
+- PROCESS-NAME,Spotify.exe,PROXY
+
+# --- Kimi / Moonshot AI (группа Kimi) ---
+- DOMAIN-SUFFIX,kimi.com,Kimi
+- DOMAIN-SUFFIX,kimi.ai,Kimi
+- DOMAIN-SUFFIX,kimi.moonshot.cn,Kimi
+- DOMAIN-SUFFIX,kimi.moonshot.ai,Kimi
+- DOMAIN-SUFFIX,moonshot.cn,Kimi
+- DOMAIN-SUFFIX,moonshot.ai,Kimi
+- PROCESS-NAME,Kimi.exe,Kimi
+- PROCESS-NAME,kimi-webbridge.exe,Kimi

@@ -1,0 +1,94 @@
+# ==================== ПРОКСИ-ГРУППЫ ====================
+# Первый элемент в proxies = выбор по умолчанию (пока человек сам не переключит).
+# Узлы из личных файлов попадают в группы через use: [my-nodes],
+# поэтому переименование прокси в личном файле группы не ломает.
+proxy-groups:
+  - name: "⛔️ Блок"
+    type: select
+    hidden: true
+    proxies:
+      - REJECT
+
+  - name: "Без VPN"
+    type: select
+    hidden: true
+    proxies:
+      - DIRECT
+
+  - name: "⚡️ Авто"
+    type: url-test
+    tolerance: 150
+    url: "https://www.gstatic.com/generate_204"
+    interval: 300
+    hidden: true
+    use:
+      - my-nodes
+
+  - name: "PROXY"
+    type: select
+    hidden: true
+    proxies:
+      - "⚡️ Авто"
+    use:
+      - my-nodes
+
+  - name: "Kimi"
+    type: select
+    icon: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/kimi/default.svg"
+    proxies:
+      - "Без VPN"
+      - "⚡️ Авто"
+      - "🌍 VPN"
+    use:
+      - my-nodes
+
+  - name: "🌍 VPN"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Hijacking.png"
+    type: select
+    proxies:
+      - "⚡️ Авто"
+    use:
+      - my-nodes
+
+  - name: "Discord.exe"
+    icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png"
+    type: select
+    proxies:
+      - "🌍 VPN"
+    use:
+      - my-nodes
+
+  - name: "Игры"
+    icon: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Video%20game/Color/video_game_color.svg"
+    type: select
+    proxies:
+      - "Без VPN"
+      - "🌍 VPN"
+    use:
+      - my-nodes
+
+  - name: "Minecraft"
+    icon: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/minecraft.svg"
+    type: select
+    proxies:
+      - "Без VPN"
+      - "🌍 VPN"
+    use:
+      - my-nodes
+
+  - name: "VSCode"
+    type: select
+    icon: "https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/vscode/official-icon.svg"
+    proxies:
+      - "Без VPN"
+    use:
+      - my-nodes
+
+  - name: "REPO"
+    icon: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/webp/repo.webp"
+    type: select
+    proxies:
+      - "Без VPN"
+      - "⚡️ Авто"
+    use:
+      - my-nodes

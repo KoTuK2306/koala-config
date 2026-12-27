@@ -1,0 +1,20 @@
+# ==================== DNS ====================
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "rule-set:private-domains"
+  default-nameserver:
+    - 77.88.8.8
+    - 8.8.8.8
+  proxy-server-nameserver:
+    - 77.88.8.8
+    - 8.8.8.8
+  direct-nameserver:
+    - 77.88.8.8
+    - 77.88.8.1
+  nameserver:
+    - https://8.8.8.8/dns-query
+    - https://1.1.1.1/dns-query

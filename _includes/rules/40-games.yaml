@@ -1,0 +1,8 @@
+# --- Minecraft (javaw.exe — процесс самой игры Java Edition) ---
+- DOMAIN-SUFFIX,minecraft.net,Minecraft
+- DOMAIN-SUFFIX,minecraftservices.com,Minecraft
+- DOMAIN-SUFFIX,mojang.com,Minecraft
+- PROCESS-NAME,MinecraftLauncher.exe,Minecraft
+- PROCESS-NAME,Minecraft.exe,Minecraft
+- PROCESS-NAME,Minecraft.Windows.exe,Minecraft
+- PROCESS-NAME,javaw.exe,Minecraft

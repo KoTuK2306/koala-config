@@ -1,0 +1,33 @@
+# --- Приватные сети и QUIC ---
+- RULE-SET,private-ips,DIRECT,no-resolve
+- AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
+
+# --- Реклама и телеметрия ---
+- RULE-SET,category-ads,REJECT
+- RULE-SET,win-spy,REJECT
+
+# --- Списки и направления ---
+- RULE-SET,private-domains,DIRECT
+- RULE-SET,torrent-domains,DIRECT
+- RULE-SET,google-play,PROXY
+- RULE-SET,twitch-ads,REJECT
+- RULE-SET,youtube,PROXY
+- RULE-SET,telegram,PROXY
+- RULE-SET,github,PROXY
+- RULE-SET,epicgames,Игры
+- RULE-SET,origin,Игры
+- RULE-SET,riot,Игры
+- RULE-SET,escapefromtarkov,Игры
+- RULE-SET,steam,Игры
+- RULE-SET,faceit,Игры
+- RULE-SET,twitch,DIRECT
+- RULE-SET,microsoft,DIRECT
+- RULE-SET,apple,DIRECT
+- RULE-SET,pinterest,PROXY
+- RULE-SET,category-ru,DIRECT
+- RULE-SET,whitelist,DIRECT
+- RULE-SET,torrent-clients,DIRECT
+- RULE-SET,games,Игры
+- RULE-SET,ru-apps,DIRECT
+- RULE-SET,direct-ips,DIRECT,no-resolve
+- MATCH,PROXY

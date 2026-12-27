@@ -1,0 +1,15 @@
+# --- Точечные домены ---
+- DOMAIN,spoteeq.ru,DIRECT
+- DOMAIN,www.ebay.com,PROXY
+- DOMAIN,ru.pinterest.com,PROXY
+- DOMAIN,market.yandex.ru,DIRECT
+- DOMAIN-SUFFIX,habr.com,DIRECT
+- DOMAIN-SUFFIX,old.yummyani.me,PROXY
+
+# --- VPN/виртуальные сети и торренты напрямую ---
+- PROCESS-NAME,zerotier-one_x64.exe,DIRECT
+- PROCESS-NAME,zerotier_desktop_ui.exe,DIRECT
+- PROCESS-NAME,RadminVPN.exe,DIRECT
+- PROCESS-NAME,RvControlSvc.exe,DIRECT
+- IP-CIDR,26.0.0.0/8,DIRECT,no-resolve
+- PROCESS-NAME,qbittorrent.exe,DIRECT

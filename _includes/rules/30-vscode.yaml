@@ -1,0 +1,19 @@
+# --- Visual Studio Code (группа VSCode) ---
+- PROCESS-NAME,Code.exe,VSCode
+- PROCESS-NAME,Code - Insiders.exe,VSCode
+- DOMAIN-SUFFIX,visualstudio.com,VSCode
+- DOMAIN-SUFFIX,vsassets.io,VSCode
+- DOMAIN-SUFFIX,vscode-cdn.net,VSCode
+- DOMAIN-SUFFIX,vscode-unpkg.net,VSCode
+- DOMAIN-SUFFIX,vscode.dev,VSCode
+- DOMAIN-SUFFIX,vscode.download.prss.microsoft.com,VSCode
+- DOMAIN-SUFFIX,vscode.blob.core.windows.net,VSCode
+- DOMAIN-SUFFIX,vo.msecnd.net,VSCode
+- DOMAIN-SUFFIX,vsmarketplacebadges.dev,VSCode
+- DOMAIN-SUFFIX,vscode-sync.trafficmanager.net,VSCode
+- DOMAIN-SUFFIX,vscode-sync-insiders.trafficmanager.net,VSCode
+- DOMAIN-SUFFIX,default.exp-tas.com,VSCode
+- DOMAIN-SUFFIX,gallerycdn.vsassets.io,VSCode
+- DOMAIN-SUFFIX,app.vssps.visualstudio.com,VSCode
+- DOMAIN-SUFFIX,download.visualstudio.microsoft.com,VSCode
+- DOMAIN-SUFFIX,go.microsoft.com,VSCode
