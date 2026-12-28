@@ -334,6 +334,67 @@
         padding: 4px 0 8px;
       }
 
+      .guide-sub {
+        margin: 18px 0 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--foreground);
+      }
+      .guide-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .guide-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--card) 35%, transparent);
+      }
+      .guide-badge {
+        flex-shrink: 0;
+        min-width: 96px;
+        text-align: center;
+        padding: 3px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, var(--card) 75%, transparent);
+        color: var(--foreground);
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.45;
+      }
+      .guide-badge.default-badge {
+        background: color-mix(in srgb, var(--success) 16%, transparent);
+        border-color: color-mix(in srgb, var(--success) 35%, transparent);
+        color: var(--success);
+      }
+      .guide-desc {
+        flex: 1;
+        min-width: 0;
+        font-size: 13.5px;
+        line-height: 1.45;
+        color: var(--muted-foreground);
+      }
+      .guide-desc b {
+        color: var(--card-foreground);
+        font-weight: 600;
+      }
+      @media (max-width: 520px) {
+        .guide-row {
+          flex-direction: column;
+          gap: 6px;
+        }
+        .guide-badge {
+          min-width: 0;
+          align-self: flex-start;
+        }
+      }
+
       ::-webkit-scrollbar {
         width: 8px;
         height: 8px;
@@ -426,6 +487,97 @@
           </ol>
         </div>
       </div>
+
+      <div id="groupsGuide" class="glass">
+        <div class="step-head">
+          <span class="icon" data-icon="tune"></span>
+          <h2>Как пользоваться группами в Koala</h2>
+        </div>
+        <p class="lead">
+          В Koala слева открой раздел <b>«Прокси»</b>. Карточки на этой странице — переключатели: какой вариант выбран на карточке, тем путём пойдёт программа.
+          Нажимаешь на нужный пункт внутри карточки — изменение сразу вступает в силу и запоминается.
+        </p>
+
+        <div class="guide-sub">Главная карточка «VPN»</div>
+        <p style="margin: 6px 0 0">
+          Это рубильник для всего зарубежного трафика: сайты, YouTube, Telegram, GitHub, Spotify и всё остальное, что не вынесено в отдельные карточки ниже. По
+          умолчанию там стоит <b>«Авто»</b> — автоматический выбор рабочего сервера (сейчас сервер один — Польша). Почти всем можно просто оставить её как есть.
+        </p>
+
+        <div class="guide-sub">Что означают 3 пункта внутри групп программ</div>
+        <div class="guide-rows">
+          <div class="guide-row">
+            <span class="guide-badge">VPN</span>
+            <div class="guide-desc">
+              <b>Следовать главной группе «VPN».</b> Программа идёт тем путём, который выбран в главной карточке «VPN». Обычный и рекомендуемый вариант.
+            </div>
+          </div>
+          <div class="guide-row">
+            <span class="guide-badge">Без VPN</span>
+            <div class="guide-desc">
+              <b>Напрямую, без VPN.</b> Программа идёт через твой обычный домашний интернет. Полезно, если какой-то российский сервис не любит VPN, но
+              блокировки так не обойти.
+            </div>
+          </div>
+          <div class="guide-row">
+            <span class="guide-badge">Hysteria2</span>
+            <div class="guide-desc">
+              <b>Строго через твой сервер напрямую.</b> Третий пункт в списке — твой личный узел (название начинается с флага Польши). Он идёт напрямую на
+              сервер, в обход общей группы «VPN» и режима «Авто».
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-sub">Какие группы есть и что в них выбрано по умолчанию</div>
+        <div class="guide-rows">
+          <div class="guide-row">
+            <span class="guide-badge default-badge">VPN</span>
+            <div class="guide-desc"><b>Discord</b> — десктопное приложение Discord. (Discord, открытый в браузере, идёт по общей группе «VPN».)</div>
+          </div>
+          <div class="guide-row">
+            <span class="guide-badge default-badge">VPN</span>
+            <div class="guide-desc">
+              <b>Игры</b> — зарубежные игровые площадки: Steam, Epic Games, Riot, EA (Origin), Faceit, Escape from Tarkov и другие игры из списков. Российские
+              игры и домены из белых списков и так идут напрямую по общим правилам — этот переключатель управляет зарубежными площадками.
+            </div>
+          </div>
+          <div class="guide-row">
+            <span
+              class="guide-badge default-badge"
+              style="color: var(--foreground); background: color-mix(in srgb, var(--card) 75%, transparent); border-color: var(--border)"
+              >Без VPN</span
+            >
+            <div class="guide-desc">
+              <b>Minecraft</b> — лаунчер, домены Minecraft и процесс Java Edition (<code class="inline select-text">javaw.exe</code>).
+            </div>
+          </div>
+          <div class="guide-row">
+            <span
+              class="guide-badge default-badge"
+              style="color: var(--foreground); background: color-mix(in srgb, var(--card) 75%, transparent); border-color: var(--border)"
+              >Без VPN</span
+            >
+            <div class="guide-desc">
+              <b>REPO</b> — игра R.E.P.O. Настройка применяется только к запущенному процессу <code class="inline select-text">REPO.exe</code> и не влияет на
+              другие программы.
+            </div>
+          </div>
+          <div class="guide-row">
+            <span class="guide-badge default-badge">VPN</span>
+            <div class="guide-desc"><b>VS Code</b> — редактор Visual Studio Code, его расширения и обновления.</div>
+          </div>
+          <div class="guide-row">
+            <span class="guide-badge default-badge">VPN</span>
+            <div class="guide-desc"><b>Kimi</b> — приложение Kimi и сайты Kimi / Moonshot AI.</div>
+          </div>
+        </div>
+
+        <p class="hint" style="margin-top: 14px">
+          Менять группы необязательно — настройки по умолчанию уже выбраны за тебя. Твои выборы в группах сохраняются при автообновлении подписки. Если
+          переключил группу, а программа ведёт себя по-старому — закрой и открой её заново (старые сетевые соединения не переключаются мгновенно) или обнови
+          страницу через Ctrl+F5.
+        </p>
+      </div>
     </div>
 
     <!-- ================= АДМИНСКИЙ ЭКРАН (страница без параметров) ================= -->
@@ -499,6 +651,7 @@
         open: "M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z",
         info: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z",
         shield: "M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z",
+        tune: "M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z",
       };
 
       function svgIcon(name) {
@@ -583,6 +736,7 @@
           if (!login || !pass) {
             document.getElementById("incompleteWarn").style.display = "";
             document.getElementById("clientSteps").style.display = "none";
+            document.getElementById("groupsGuide").style.display = "none";
             return;
           }
 

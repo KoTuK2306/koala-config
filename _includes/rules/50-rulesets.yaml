@@ -9,25 +9,31 @@
 # --- Списки и направления ---
 - RULE-SET,private-domains,DIRECT
 - RULE-SET,torrent-domains,DIRECT
-- RULE-SET,google-play,PROXY
+- RULE-SET,google-play,VPN
 - RULE-SET,twitch-ads,REJECT
-- RULE-SET,youtube,PROXY
-- RULE-SET,telegram,PROXY
-- RULE-SET,github,PROXY
+- RULE-SET,youtube,VPN
+- RULE-SET,telegram,VPN
+- RULE-SET,github,VPN
+
+# --- Зарубежные игровые площадки (группа Игры; по умолчанию VPN) ---
 - RULE-SET,epicgames,Игры
 - RULE-SET,origin,Игры
 - RULE-SET,riot,Игры
 - RULE-SET,escapefromtarkov,Игры
 - RULE-SET,steam,Игры
 - RULE-SET,faceit,Игры
+
+# --- Системные сервисы и RU-списки напрямую (по умолчанию мимо VPN, даже из games.yaml) ---
 - RULE-SET,twitch,DIRECT
 - RULE-SET,microsoft,DIRECT
 - RULE-SET,apple,DIRECT
-- RULE-SET,pinterest,PROXY
+- RULE-SET,pinterest,VPN
 - RULE-SET,category-ru,DIRECT
 - RULE-SET,whitelist,DIRECT
 - RULE-SET,torrent-clients,DIRECT
-- RULE-SET,games,Игры
 - RULE-SET,ru-apps,DIRECT
+
+# --- Остальные игры (не RU) и финальный fallback ---
+- RULE-SET,games,Игры
 - RULE-SET,direct-ips,DIRECT
-- MATCH,PROXY
+- MATCH,VPN

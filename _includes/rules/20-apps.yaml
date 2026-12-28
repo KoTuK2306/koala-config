@@ -1,15 +1,18 @@
 # --- REPO (группа REPO; по умолчанию Без VPN) ---
+# Правило по процессу действует только пока запущен REPO.exe и ловит весь его трафик,
+# включая серверы Photon по чистым IP (доменное правило их бы не поймало).
+# Общие домены photonengine.com / exitgames.com намеренно убраны, чтобы группа REPO
+# не перехватывала другие игры на движке Photon и браузер.
 - PROCESS-NAME,REPO.exe,REPO
-- DOMAIN-SUFFIX,photonengine.com,REPO
-- DOMAIN-SUFFIX,exitgames.com,REPO
 
-# --- Discord (группа Discord.exe; по умолчанию 🌍 VPN) ---
-- PROCESS-NAME,Discord.exe,Discord.exe
+# --- Discord (группа Discord; по умолчанию VPN) ---
+# Десктопное приложение Discord.exe. Discord в браузере идёт по общей группе VPN.
+- PROCESS-NAME,Discord.exe,Discord
 
-# --- Spotify ---
-- PROCESS-NAME,Spotify.exe,PROXY
+# --- Spotify (идёт через главную группу VPN) ---
+- PROCESS-NAME,Spotify.exe,VPN
 
-# --- Kimi / Moonshot AI (группа Kimi) ---
+# --- Kimi / Moonshot AI (группа Kimi; по умолчанию VPN) ---
 - DOMAIN-SUFFIX,kimi.com,Kimi
 - DOMAIN-SUFFIX,kimi.ai,Kimi
 - DOMAIN-SUFFIX,kimi.moonshot.cn,Kimi
