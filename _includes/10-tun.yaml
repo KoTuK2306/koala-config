@@ -1,6 +1,7 @@
 # ==================== TUN-РЕЖИМ ====================
 tun:
   enable: true
+  mtu: 1500
   stack: system
   auto-route: true
   auto-detect-interface: true
