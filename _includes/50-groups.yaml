@@ -4,7 +4,8 @@
 #   VPN — следовать главной группе «VPN» (внутри неё стоит «Авто» или выбранный сервер);
 #   Без VPN — напрямую, без VPN;
 #   узел человека (например 🇵🇱 Hysteria2) — строго через этот узел напрямую.
-# Первый элемент в proxies = выбор по умолчанию для тех, кто ещё не переключал группу.
+# Выбор по умолчанию: первый элемент в proxies, либо поле default-selected (для Discord и VS Code
+# по умолчанию выбран узел "🇵🇱 Hysteria2"; на старых ядрах без поддержки default-selected сработает первый пункт).
 # include-all-proxies: true подхватывает только УЗЛЫ из proxies человека (не группы).
 
 proxy-groups:
@@ -19,15 +20,8 @@ proxy-groups:
   # --- Приложения и сервисы ---
   - name: "Discord"
     type: select
+    default-selected: "🇵🇱 Hysteria2"
     icon: "https://cdn.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Discord.png"
-    proxies:
-      - "VPN"
-      - "Без VPN"
-    include-all-proxies: true
-
-  - name: "Игры"
-    type: select
-    icon: "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Video%20game/Color/video_game_color.svg"
     proxies:
       - "VPN"
       - "Без VPN"
@@ -41,16 +35,9 @@ proxy-groups:
       - "VPN"
     include-all-proxies: true
 
-  - name: "REPO"
-    type: select
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2.5 -2.5 37 37" shape-rendering="crispEdges"><rect x="-2.5" y="-2.5" width="37" height="37" rx="6" fill="#101216"/><path fill="#E5A00D" d="M0 0h32v1h-32zM0 1h32v1h-32zM0 2h2v1h-2zM30 2h2v1h-2zM0 3h2v1h-2zM30 3h2v1h-2zM0 4h2v1h-2zM30 4h2v1h-2zM0 5h2v1h-2zM30 5h2v1h-2zM0 6h2v1h-2zM12 6h8v1h-8zM30 6h2v1h-2zM0 7h2v1h-2zM10 7h12v1h-12zM30 7h2v1h-2zM0 8h2v1h-2zM9 8h14v1h-14zM30 8h2v1h-2zM0 9h2v1h-2zM8 9h16v1h-16zM30 9h2v1h-2zM0 10h2v1h-2zM7 10h2v1h-2zM14 10h4v1h-4zM23 10h2v1h-2zM30 10h2v1h-2zM0 11h2v1h-2zM6 11h2v1h-2zM14 11h4v1h-4zM24 11h2v1h-2zM30 11h2v1h-2zM0 12h2v1h-2zM6 12h2v1h-2zM12 12h2v1h-2zM15 12h2v1h-2zM21 12h2v1h-2zM24 12h2v1h-2zM30 12h2v1h-2zM0 13h2v1h-2zM5 13h3v1h-3zM12 13h2v1h-2zM15 13h2v1h-2zM21 13h6v1h-6zM30 13h2v1h-2zM0 14h2v1h-2zM5 14h3v1h-3zM14 14h4v1h-4zM24 14h3v1h-3zM30 14h2v1h-2zM0 15h2v1h-2zM5 15h4v1h-4zM14 15h4v1h-4zM23 15h4v1h-4zM30 15h2v1h-2zM0 16h2v1h-2zM5 16h5v1h-5zM12 16h8v1h-8zM22 16h5v1h-5zM30 16h2v1h-2zM0 17h2v1h-2zM5 17h22v1h-22zM30 17h2v1h-2zM0 18h2v1h-2zM6 18h20v1h-20zM30 18h2v1h-2zM0 19h2v1h-2zM30 19h2v1h-2zM0 20h2v1h-2zM5 20h22v1h-22zM30 20h2v1h-2zM0 21h2v1h-2zM5 21h22v1h-22zM30 21h2v1h-2zM0 22h2v1h-2zM5 22h22v1h-22zM30 22h2v1h-2zM0 23h2v1h-2zM5 23h22v1h-22zM30 23h2v1h-2zM0 24h2v1h-2zM5 24h22v1h-22zM30 24h2v1h-2zM0 25h2v1h-2zM30 25h2v1h-2zM0 26h2v1h-2zM30 26h2v1h-2zM0 27h2v1h-2zM30 27h2v1h-2zM0 28h2v1h-2zM30 28h2v1h-2zM0 29h2v1h-2zM30 29h2v1h-2zM0 30h32v1h-32zM0 31h32v1h-32z"/></svg>'
-    proxies:
-      - "Без VPN"
-      - "VPN"
-    include-all-proxies: true
-
   - name: "VS Code"
     type: select
+    default-selected: "🇵🇱 Hysteria2"
     icon: "https://cdn.jsdelivr.net/gh/terravidhal/logoforge@main/logos/vscode/official-icon.svg"
     proxies:
       - "VPN"

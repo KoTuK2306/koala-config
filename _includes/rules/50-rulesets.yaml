@@ -15,15 +15,15 @@
 - RULE-SET,telegram,VPN
 - RULE-SET,github,VPN
 
-# --- Зарубежные игровые площадки (группа Игры; по умолчанию VPN) ---
-- RULE-SET,epicgames,Игры
-- RULE-SET,origin,Игры
-- RULE-SET,riot,Игры
-- RULE-SET,escapefromtarkov,Игры
-- RULE-SET,steam,Игры
-- RULE-SET,faceit,Игры
+# --- Игровые площадки и игры (идут вместе с главной группой VPN) ---
+- RULE-SET,epicgames,VPN
+- RULE-SET,origin,VPN
+- RULE-SET,riot,VPN
+- RULE-SET,escapefromtarkov,VPN
+- RULE-SET,steam,VPN
+- RULE-SET,faceit,VPN
 
-# --- Системные сервисы и RU-списки напрямую (по умолчанию мимо VPN, даже из games.yaml) ---
+# --- Системные сервисы и российские списки напрямую ---
 - RULE-SET,twitch,DIRECT
 - RULE-SET,microsoft,DIRECT
 - RULE-SET,apple,DIRECT
@@ -32,8 +32,8 @@
 - RULE-SET,whitelist,DIRECT
 - RULE-SET,torrent-clients,DIRECT
 - RULE-SET,ru-apps,DIRECT
+- RULE-SET,games,VPN
 
-# --- Остальные игры (не RU) и финальный fallback ---
-- RULE-SET,games,Игры
+# --- Российские IP напрямую и финальный fallback ---
 - RULE-SET,direct-ips,DIRECT
 - MATCH,VPN

@@ -1,11 +1,4 @@
-# --- REPO (группа REPO; по умолчанию Без VPN) ---
-# Правило по процессу действует только пока запущен REPO.exe и ловит весь его трафик,
-# включая серверы Photon по чистым IP (доменное правило их бы не поймало).
-# Общие домены photonengine.com / exitgames.com намеренно убраны, чтобы группа REPO
-# не перехватывала другие игры на движке Photon и браузер.
-- PROCESS-NAME,REPO.exe,REPO
-
-# --- Discord (группа Discord; по умолчанию VPN) ---
+# --- Discord (группа Discord; по умолчанию узел Hysteria) ---
 # Десктопное приложение Discord.exe. Discord в браузере идёт по общей группе VPN.
 - PROCESS-NAME,Discord.exe,Discord
 
